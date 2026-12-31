@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b1440">
+<title>망고 image</title>
+<script>try{if(!localStorage.getItem('session')||!localStorage.getItem('account'))location.replace('/universe/?next=/image/')}catch{}</script>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#1b1440;color:#fff4df;font-family:system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:520px;margin:auto;padding:16px;display:grid;gap:12px}a{color:inherit;text-decoration:none}h1{font-size:22px;margin:0}
+textarea,button{font:inherit;font-size:16px;border-radius:18px;border:0;padding:14px;width:100%}textarea{min-height:90px;background:#ffffff14;color:inherit}button{background:#ffb52e;color:#2a1a00;font-weight:800}button:disabled{opacity:.5}
+img{width:100%;border-radius:18px;display:block}p{margin:0;color:#b9b0e0}</style></head><body><main>
+<h1><a href="/universe/" aria-label="유니버스로">🪐</a> 망고 image</h1>
+<textarea id="prompt" placeholder="예: 우주를 여행하는 망고 캐릭터"></textarea><button id="go">그리기</button><p id="msg" role="status"></p><div id="out" style="display:grid;gap:12px"></div></main>
+<script>
+const SERVER='https://mango1-api.doolylim0425.workers.dev',$=s=>document.querySelector(s);
+$('#go').onclick=async()=>{const prompt=$('#prompt').value.trim();if(!prompt)return $('#msg').textContent='그리고 싶은 것을 적어 주세요.';
+ $('#go').disabled=true;$('#msg').textContent='그리는 중… 잠시 걸려요.';
+ try{const r=await fetch(SERVER+'/image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})}),j=await r.json();
+  if(!r.ok)throw Error(j.error?.message||'오류 '+r.status);
+  const i=new Image();i.src=j.url;i.alt=prompt;$('#out').prepend(i);$('#msg').textContent='그림을 길게 눌러 저장하세요.'}
+ catch(e){$('#msg').textContent='실패: '+e.message}
+ $('#go').disabled=false};
+</script></body></html>
